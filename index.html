@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11182f">
+  <title>Opportunity Radar | NEXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="layout">
+
+  <aside class="sidebar" id="sidebar">
+    <a href="#" class="brand">
+      <span class="brand-icon">◎</span>
+      <span>OPPORTUNITY<span class="brand-light">RADAR</span>
+        <small>POWERED BY NEXORA</small>
+      </span>
+    </a>
+
+    <p class="nav-heading">WORKSPACE</p>
+    <nav>
+      <button class="nav-item active" data-view="discover">⌕ <span>Discover</span></button>
+      <button class="nav-item" data-view="saved">♡ <span>Saved</span></button>
+      <button class="nav-item" data-view="tracker">▤ <span>Application Tracker</span></button>
+      <button class="nav-item" data-view="calendar">◷ <span>Deadlines</span></button>
+    </nav>
+
+    <p class="nav-heading">CATEGORIES</p>
+    <nav>
+      <button class="nav-item category" data-category="Internship">↗ <span>Internships</span></button>
+      <button class="nav-item category" data-category="Scholarship">✦ <span>Scholarships</span></button>
+      <button class="nav-item category" data-category="Hackathon">⌘ <span>Hackathons</span></button>
+      <button class="nav-item category" data-category="Competition">◇ <span>Competitions</span></button>
+      <button class="nav-item category" data-category="Workshop">◈ <span>Workshops</span></button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-card">
+        <span>✧</span>
+        <h3>Keep exploring.</h3>
+        <p>Your next opportunity might change everything.</p>
+      </div>
+      <p class="nexora">A PRODUCT BY <b>NEXORA</b></p>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <button class="menu-btn" id="menuBtn">☰</button>
+      <div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumb">Discover</b></div>
+      <div class="top-profile">
+        <span class="demo-label">● DEMO MODE</span>
+        <button class="profile-button" id="profileButton">
+          <span class="avatar" id="avatar">S</span>
+          <span id="userName">Student</span>⌄
+        </button>
+      </div>
+    </header>
+
+    <div class="content">
+
+      <section class="hero">
+        <div>
+          <span class="eyebrow">✦ YOUR FUTURE STARTS HERE</span>
+          <h1 id="heroTitle">Discover opportunities.<br><span>Unlock your potential.</span></h1>
+          <p id="heroDescription">
+            Explore internships, scholarships, hackathons and experiences
+            designed to move your career forward.
+          </p>
+          <button class="hero-button" id="exploreBtn">Explore opportunities →</button>
+        </div>
+        <div class="radar-visual">
+          <div class="radar-circle circle-1"></div>
+          <div class="radar-circle circle-2"></div>
+          <div class="radar-circle circle-3"></div>
+          <div class="radar-center">✦</div>
+          <span class="radar-point point-1"></span>
+          <span class="radar-point point-2"></span>
+          <span class="radar-point point-3"></span>
+        </div>
+      </section>
+
+      <section class="stats">
+        <div class="stat-card">
+          <span>Total opportunities</span>
+          <strong id="totalCount">08</strong>
+          <small>Across all categories</small>
+        </div>
+        <div class="stat-card">
+          <span>Saved opportunities</span>
+          <strong id="savedCount">00</strong>
+          <small>Your personal shortlist</small>
+        </div>
+        <div class="stat-card">
+          <span>Applications tracked</span>
+          <strong id="trackedCount">00</strong>
+          <small>Stay on top of progress</small>
+        </div>
+      </section>
+
+      <section class="directory" id="directory">
+        <div class="section-title">
+          <div>
+            <span class="eyebrow">EXPLORE & DISCOVER</span>
+            <h2 id="sectionTitle">Opportunities for you</h2>
+          </div>
+          <span class="result-count" id="resultCount">8 opportunities</span>
+        </div>
+
+        <div class="filters">
+          <label class="search">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search opportunities, skills, organisations...">
+          </label>
+          <select id="categoryFilter">
+            <option value="All">All categories</option>
+            <option>Internship</option>
+            <option>Scholarship</option>
+            <option>Hackathon</option>
+            <option>Competition</option>
+            <option>Workshop</option>
+          </select>
+          <select id="levelFilter">
+            <option value="All">All experience levels</option>
+            <option>Beginner</option>
+            <option>Intermediate</option>
+            <option>Advanced</option>
+          </select>
+        </div>
+
+        <div class="quick-filters">
+          <span>Quick filters:</span>
+          <button data-quick="Remote">Remote</button>
+          <button data-quick="Free">Free</button>
+          <button data-quick="Beginner">Beginner friendly</button>
+          <button data-quick="AI">AI & Data Science</button>
+        </div>
+
+        <div class="opportunity-grid" id="opportunityGrid"></div>
+
+        <div class="empty hidden" id="emptyState">
+          <span>⌕</span>
+          <h3>No matching opportunities</h3>
+          <p>Try another search or clear your filters.</p>
+          <button class="hero-button" id="clearBtn">Clear filters</button>
+        </div>
+      </section>
+
+      <section class="extra-section hidden" id="trackerSection">
+        <span class="eyebrow">YOUR JOURNEY</span>
+        <h2>Application tracker</h2>
+        <p>Monitor the progress of your opportunities.</p>
+        <div id="trackerList"></div>
+      </section>
+
+      <section class="extra-section hidden" id="calendarSection">
+        <span class="eyebrow">STAY PREPARED</span>
+        <h2>Upcoming deadlines</h2>
+        <p>Keep an eye on important opportunity dates.</p>
+        <div id="calendarList"></div>
+      </section>
+
+      <section class="extra-section hidden" id="profileSection">
+        <span class="eyebrow">YOUR ACCOUNT</span>
+        <h2>Student profile</h2>
+        <form id="profileForm" class="profile-form">
+          <label>Full name<input id="profileName" required maxlength="50"></label>
+          <label>Department<input id="department" placeholder="e.g. Artificial Intelligence & Data Science"></label>
+          <label>Year of study
+            <select id="studyYear">
+              <option>First Year</option><option>Second Year</option>
+              <option>Third Year</option><option>Fourth Year</option>
+            </select>
+          </label>
+          <label>Skills<input id="skills" placeholder="Python, HTML, CSS..."></label>
+          <button class="hero-button">Save profile</button>
+        </form>
+      </section>
+
+      <section class="extra-section hidden" id="adminSection">
+        <span class="eyebrow">PLATFORM MANAGEMENT</span>
+        <h2>Admin dashboard</h2>
+        <p>Manage the demonstration opportunity listings.</p>
+        <form id="addForm" class="admin-form">
+          <input id="newTitle" placeholder="Opportunity title" required>
+          <input id="newOrg" placeholder="Organisation name" required>
+          <select id="newCategory">
+            <option>Internship</option><option>Scholarship</option>
+            <option>Hackathon</option><option>Competition</option><option>Workshop</option>
+          </select>
+          <input id="newDeadline" type="date" required>
+          <button class="hero-button">+ Add opportunity</button>
+        </form>
+        <p class="admin-note">Demo admin interface. Production admin access requires secure server-side authentication.</p>
+      </section>
+
+      <footer>
+        <span>© 2027 Opportunity Radar · NEXORA</span>
+        <span>Discover. Analyze. Track. Grow.</span>
+      </footer>
+    </div>
+  </main>
+</div>
+
+<!-- Login modal -->
+<div class="modal-overlay hidden" id="loginModal">
+  <div class="modal">
+    <button class="close" data-close="loginModal">×</button>
+    <div class="modal-logo">◎</div>
+    <span class="eyebrow">WELCOME TO OPPORTUNITY RADAR</span>
+    <h2>Your next chapter<br>starts here.</h2>
+    <p>Enter your name to personalize your student workspace.</p>
+    <form id="loginForm">
+      <label>Your name</label>
+      <input id="loginName" placeholder="Enter your name" required maxlength="50">
+      <button class="hero-button full-button">Enter dashboard →</button>
+    </form>
+    <small>Demo mode · No password or real account is created.</small>
+  </div>
+</div>
+
+<!-- Details modal -->
+<div class="modal-overlay hidden" id="detailsModal">
+  <div class="modal details-modal">
+    <button class="close" data-close="detailsModal">×</button>
+    <div id="detailsContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="script.js"></script>
+</body>
+</html>
